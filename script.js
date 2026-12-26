@@ -15,3 +15,11 @@ document.querySelectorAll(".qa button").forEach((b) => {
     b.textContent = answer.hidden ? "أظهر الإجابة" : "أخفِ الإجابة";
   });
 });
+
+// إغلاق الفهرس بعد اختيار جزء على الموبايل
+nav.addEventListener("click", (e) => {
+  if (e.target.closest("a")) {
+    nav.classList.remove("open");
+    btn.setAttribute("aria-expanded", false);
+  }
+});
