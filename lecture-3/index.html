@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>من الفكرة إلى المخطط | نموذج ER</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><strong><a class="home" href="../index.html">قواعد المعطيات</a> / المحاضرة الثالثة</strong><button class="menu-btn" aria-expanded="false">الفهرس</button></header>
+<div class="layout">
+<nav aria-label="فهرس المحاضرة"><ol>
+<li><a href="index.html" aria-current="page">1. من الفكرة إلى المخطط</a></li>
+<li><span>2. الكائنات والواصفات</span></li>
+<li><span>3. الواصفات المفاتيح</span></li>
+<li><span>4. رموز المخطط</span></li>
+<li><span>5. العلاقات</span></li>
+<li><span>6. الكائنات الضعيفة</span></li>
+<li><span>7. درجة الارتباط والعلاقة العودية</span></li>
+<li><span>8. واصفات العلاقات</span></li>
+<li><span>9. المشاركة و <bdi>(min, max)</bdi></span></li>
+<li><span>10. التحويل إلى جداول</span></li>
+<li><span>11. اختبار المحاضرة</span></li>
+</ol></nav>
+<main>
+<h1>من الفكرة إلى المخطط</h1>
+<p class="src">من سلايدات المحاضرة 1 إلى 4</p>
+<p>نموذج <bdi>ER (Entity Relationship)</bdi> طريقة لرسم قاعدة المعطيات قبل بنائها: ما الأشياء التي نخزّن عنها معلومات، وكيف ترتبط ببعضها.</p>
+
+<h2>خطوات تصميم قاعدة معطيات</h2>
+<p>كل خطوة تأخذ نتيجة الخطوة التي قبلها.</p>
+<ol class="steps">
+<li><div><b>جمع المتطلبات وتحليلها</b>نقابل المستخدمين المحتملين لنفهم ما البيانات التي يحتاجونها ونوثّقها.<div class="out">النتيجة: <em>متطلبات مكتوبة بشكل موجز</em></div></div></li>
+<li class="here"><div><b>التصميم المفاهيمي</b>نحوّل المتطلبات إلى وصف للكيانات والعلاقات والقيود، بنموذج عالي المستوى. هنا نستخدم <bdi>ER</bdi>، وهذه الخطوة هي موضوع المحاضرة.<div class="out">النتيجة: <em>مخطط مفاهيمي</em></div></div></li>
+<li><div><b>التصميم المنطقي (تعيين نموذج البيانات)</b>نحوّل المخطط المفاهيمي إلى النموذج الذي يفهمه نظام إدارة قواعد البيانات، مثل الجداول.<div class="out">النتيجة: <em>مخطط قاعدة بيانات بنموذج التنفيذ</em></div></div></li>
+<li><div><b>التصميم المادي</b>نحدد كيف تُخزَّن البيانات فعلياً: هياكل التخزين، تنظيم الملفات، الفهارس، ومسارات الوصول. بالتوازي، تُصمَّم برامج التطبيق وتُنفَّذ كمعاملات <bdi>(transactions)</bdi>.<div class="out">النتيجة: <em>ملفات قاعدة البيانات وبرامجها</em></div></div></li>
+</ol>
+
+<h2>مثال المحاضرة: قاعدة معطيات شركة</h2>
+<p>هذه متطلبات الشركة، أي نتيجة الخطوة الأولى. تحت كل متطلب ما سيصبح عليه في المخطط. لا تحفظ الأسماء الآن، سنعود إليها في كل صفحة.</p>
+<div class="key"><span class="tag">كائن: شيء نخزّن عنه</span><span class="tag attr">واصف: معلومة عنه</span><span class="tag rel">علاقة: رابط بين كائنين</span></div>
+<ul class="req">
+<li>الشركة مكوّنة من أقسام، ولكل قسم اسم ورقم.<div class="becomes"><span class="tag">DEPARTMENT</span><span class="tag attr">Name</span><span class="tag attr">Number</span></div></li>
+<li>لكل قسم موظف يديره، ونتابع تاريخ بدء الإدارة.<div class="becomes"><span class="tag rel">MANAGES</span><span class="tag attr">StartDate</span></div></li>
+<li>كل قسم يدير عدداً من المشاريع، ولكل مشروع اسم ورقم ومكان واحد.<div class="becomes"><span class="tag">PROJECT</span><span class="tag attr">Name</span><span class="tag attr">Number</span><span class="tag attr">Location</span><span class="tag rel">CONTROLS</span></div></li>
+<li>لكل موظف رقم وطني وعنوان وراتب وجنس وتاريخ ميلاد.<div class="becomes"><span class="tag">EMPLOYEE</span><span class="tag attr">Ssn</span><span class="tag attr">Address</span><span class="tag attr">Salary</span><span class="tag attr">Sex</span><span class="tag attr">Bdate</span></div></li>
+<li>كل موظف يعمل في قسم واحد.<div class="becomes"><span class="tag rel">WORKS_FOR</span></div></li>
+<li>الموظف يعمل على عدة مشاريع، ونتابع ساعات عمله الأسبوعية على كل مشروع.<div class="becomes"><span class="tag rel">WORKS_ON</span><span class="tag attr">Hours</span></div></li>
+<li>نتابع المراقب المباشر لكل موظف.<div class="becomes"><span class="tag rel">SUPERVISION</span></div></li>
+<li>للموظف أشخاص يعيلهم (مُعالون) مشمولون بالتأمين، ونتابع اسم كل منهم وجنسه وتاريخ ميلاده.<div class="becomes"><span class="tag weak">DEPENDENT</span><span class="tag attr">Name</span><span class="tag attr">Sex</span><span class="tag attr">BirthDate</span><span class="tag rel">DEPENDENTS_OF</span></div></li>
+</ul>
+<div class="note"><b>انتبه لصياغة السلايد 4:</b> مكتوب فيه «رقم اعتمادي للتأمين»، لكن المخطط في السلايد 11 يرسم <bdi>DEPENDENT</bdi> ككائن مستقل، أي الشخص المُعال وليس رقماً. إطاره مزدوج لأنه كائن ضعيف، وشرحه في الصفحة 6.</div>
+
+<h2>اختبر فهمك</h2>
+<details><summary>في أي خطوة نرسم مخطط <bdi>ER</bdi>؟</summary><p>الثانية، التصميم المفاهيمي. تأتي بعد جمع المتطلبات وقبل التحويل إلى جداول.</p></details>
+<details><summary>ما الفرق بين التصميم المنطقي والتصميم المادي؟</summary><p>المنطقي يحدد شكل البيانات في نموذج التنفيذ (مثل الجداول). المادي يحدد كيف تُخزَّن فعلياً (ملفات وفهارس ومسارات وصول).</p></details>
+<details><summary>لماذا <bdi>Hours</bdi> تتبع العلاقة <bdi>WORKS_ON</bdi> وليس الموظف؟</summary><p>لأن الموظف يعمل على عدة مشاريع وله عدد ساعات مختلف في كل منها. الرقم يخص الموظف والمشروع معاً.</p></details>
+<div class="pager"><button disabled>السابق</button><button disabled>التالي: الكائنات والواصفات</button></div>
+</main></div>
+<script src="../script.js"></script>
+</body></html>
