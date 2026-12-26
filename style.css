@@ -59,3 +59,24 @@ details p{margin:8px 0 0}
 .lectures a:hover{background:var(--soft)}
 .lectures span{color:var(--muted)}
 .lectures small{font-size:15px;font-weight:400}
+.tbl{width:100%;border-collapse:collapse;margin:16px 0;font-size:17px}
+.tbl th,.tbl td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--muted);font-weight:600}
+h3{font-size:19px;margin:32px 0 4px}
+h3 bdi{color:var(--muted);font-weight:400}
+.ex{background:var(--soft);border-radius:8px;padding:12px 16px;margin:0 0 16px}
+.ex p:last-child{margin:0}
+pre{direction:ltr;text-align:left;background:var(--soft);border-radius:8px;padding:14px 16px;margin:0 0 16px;font:15px/1.8 Consolas,Menlo,monospace;overflow-x:auto}
+.tree{display:block;width:100%;max-width:520px;margin:8px auto 16px;direction:ltr}
+.tree ellipse{fill:var(--bg);stroke:var(--accent);stroke-width:1.5}
+.tree line{stroke:var(--muted)}
+.tree text{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:central}
+.pager a{color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:6px 16px;text-decoration:none}
+.say{border-inline-start:4px solid var(--accent);padding-inline-start:14px;font-weight:700;margin:32px 0 8px}
+.keep{background:var(--soft);border-radius:8px;padding:12px 16px;margin:20px 0}
+.qa{border-top:1px solid var(--line);padding:20px 0}
+.qa label{display:block;font-weight:600;margin-bottom:8px}
+.qa textarea{display:block;width:100%;min-height:84px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--muted);border-radius:8px;padding:8px 12px;margin-bottom:12px;resize:vertical}
+.qa textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.answer{background:var(--soft);border-radius:8px;padding:12px 16px;margin-top:12px}
+.answer p:last-child,.answer ul{margin:0}
