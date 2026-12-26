@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المحاضرة الثالثة: نموذج ER</title>
-<link rel="stylesheet" href="../style.css?v=b24052d9">
+<link rel="stylesheet" href="../style.css?v=42e39695">
 </head>
 <body>
 <header class="top"><strong><a class="home" href="../index.html">قواعد المعطيات</a> / المحاضرة الثالثة</strong><button class="menu-btn" aria-expanded="false">الفهرس</button></header>
@@ -12,7 +12,7 @@
 <nav aria-label="فهرس المحاضرة"><ol>
 <li><a href="#part-1">1. من الفكرة إلى المخطط</a></li>
 <li><a href="#part-2">2. الكائنات والواصفات</a></li>
-<li><span>3. الواصف المفتاح</span></li>
+<li><a href="#part-3">3. الواصف المفتاح</a></li>
 <li><span>4. رموز المخطط</span></li>
 <li><span>5. العلاقات</span></li>
 <li><span>6. الكائن الضعيف</span></li>
@@ -151,6 +151,66 @@
 <li><b>تاريخ الميلاد:</b> مخزَّن.</li>
 <li><b>العمر:</b> مشتق من تاريخ الميلاد.</li>
 <li><b>اسم الشركة:</b> بسيط، وهو أوضح واحد ممكن يكون <bdi dir="ltr">NULL</bdi>، لأن مو كل طالب بيشتغل. وكمان أرقام الهواتف إذا الطالب ما عنده هاتف.</li>
+</ul></div></div>
+</section>
+<section id="part-3">
+<h1>الجزء 3: الواصف المفتاح</h1>
+<p class="src">شرح السلايد 9</p>
+
+<h2>الكائن الرئيسي: القالب</h2>
+<p>أحمد موظف، وسارة موظفة، وجون موظف. كل واحد منهم إله نفس الواصفات: اسم، رقم وطني، راتب. فبدل ما نرسم كل واحد لحاله، منجمعهم تحت نوع واحد اسمه <bdi dir="ltr">Employee</bdi>.</p>
+<p>السلايد بيسمّي هالنوع <b>كائن رئيسي</b> ورمزه <bdi dir="ltr">E</bdi>. فكّر فيه متل استمارة فاضية: الاستمارة هي النوع، وكل نسخة معبّاية هي موظف واحد. <bdi dir="ltr">Employee</bdi> كائن رئيسي، و <bdi dir="ltr">Project</bdi> كائن رئيسي تاني.</p>
+
+<h2>المفتاح: كيف منميّز واحد من التاني؟</h2>
+<p>عنا بالشركة تنين اسمهم «أحمد علي». قلتلك «زيد راتب أحمد علي»، لمين بتزيد؟ الاسم ما كفّى. بس إذا عطيتك الرقم الوطني، بتعرف فوراً مين.</p>
+<p><b>الواصف المفتاح</b> هو واصف قيمته <b>فريدة</b>: ما بتتكرر عند كائنين من نفس النوع. متل <bdi dir="ltr">ssn</bdi> للموظف. وبالرسمة منحط تحت اسمه خط.</p>
+<p class="keep"><b>انتبه:</b> المفتاح قاعدة لازم تضل صحيحة دايماً، مو صدفة. إذا اليوم ما في اسمين متل بعض بالشركة، هاد ما بيخلي الاسم مفتاح، لأنه بكرا ممكن يتوظف واحد بنفس الاسم.</p>
+
+<h2>المفتاح المركّب: لما جزء واحد ما بيكفي</h2>
+<p>بمثال السلايد، كل ولاية بتعطي أرقام لوحات لحالها. فرقم اللوحة <bdi dir="ltr">ABC 123</bdi> ممكن يكون بتكساس وبنيويورك بنفس الوقت. الرقم لحاله ما بيكفي، والولاية لحالها أكيد ما بتكفي، بس <b>الرقم والولاية سوا</b> بيحددوا سيارة وحدة.</p>
+<p>هاد اسمه <b>مفتاح مركّب</b>: <bdi dir="ltr">Registration(Registration Number, State)</bdi>. الفريد هو التركيبة كلها، مو كل جزء لحاله.</p>
+
+<h2>ممكن يكون في أكتر من مفتاح</h2>
+<p>السيارة <bdi dir="ltr">(CAR)</bdi> فينا نوصللها بطريقتين، وكل وحدة بتكفي لحالها:</p>
+<ul>
+<li><b><bdi dir="ltr">VIN (Vehicle Identification Number)</bdi>:</b> رقم فريد خاص بالسيارة نفسها. بالجدول اسمه <bdi dir="ltr">VehicleID</bdi>.</li>
+<li><b><bdi dir="ltr">VTN (Vehicle Tag Number)</bdi>:</b> اللوحة، يعني الرقم مع الولاية.</li>
+</ul>
+<p class="keep"><b>لا تخلط:</b> المفتاح المركّب هو مفتاح <b>واحد</b> من أكتر من جزء. أكتر من مفتاح يعني كل واحد فيهم بيكفي لحاله.</p>
+
+<h2>مثال السلايد: 3 سيارات</h2>
+<table class="tbl cars"><tr><th>الواصف</th><th><bdi dir="ltr">Car1</bdi></th><th><bdi dir="ltr">Car2</bdi></th><th><bdi dir="ltr">Car3</bdi></th></tr>
+<tr><td><bdi dir="ltr"><u>Registration</u></bdi><br>مفتاح مركّب</td><td><bdi dir="ltr">ABC 123</bdi><br><bdi dir="ltr">TEXAS</bdi></td><td><bdi dir="ltr">ABC 123</bdi><br><bdi dir="ltr">NEW YORK</bdi></td><td><bdi dir="ltr">VSY 720</bdi><br><bdi dir="ltr">TEXAS</bdi></td></tr>
+<tr><td><bdi dir="ltr"><u>VehicleID</u></bdi><br>مفتاح</td><td><bdi dir="ltr">TK629</bdi></td><td><bdi dir="ltr">WP9872</bdi></td><td><bdi dir="ltr">TD729</bdi></td></tr>
+<tr><td><bdi dir="ltr">Make</bdi></td><td><bdi dir="ltr">Ford Mustang</bdi></td><td><bdi dir="ltr">Nissan 300ZX</bdi></td><td><bdi dir="ltr">Buick LeSabre</bdi></td></tr>
+<tr><td><bdi dir="ltr">Model</bdi></td><td><bdi dir="ltr">convertible</bdi></td><td><bdi dir="ltr">2-door</bdi></td><td><bdi dir="ltr">4-door</bdi></td></tr>
+<tr><td><bdi dir="ltr">Year</bdi></td><td><bdi dir="ltr">1999</bdi></td><td><bdi dir="ltr">2002</bdi></td><td><bdi dir="ltr">2003</bdi></td></tr>
+<tr><td><bdi dir="ltr">Color</bdi></td><td><bdi dir="ltr">{red, black}</bdi></td><td><bdi dir="ltr">{blue}</bdi></td><td><bdi dir="ltr">{white, blue}</bdi></td></tr></table>
+<p>شوف سطر <bdi dir="ltr">Registration</bdi>:</p>
+<ul>
+<li>السيارة 1 و2 إلهم <b>نفس الرقم</b> <bdi dir="ltr">ABC 123</bdi>، بس الولاية مختلفة.</li>
+<li>السيارة 1 و3 إلهم <b>نفس الولاية</b>، بس الرقم مختلف.</li>
+<li>ما في سيارتين إلهم نفس الرقم ونفس الولاية سوا. لهيك المفتاح هو التنين مع بعض.</li>
+</ul>
+<p>وبنفس المثال بتشوف أنواع الجزء 2: <bdi dir="ltr">Registration</bdi> مركّب، و <bdi dir="ltr">Color</bdi> متعدد القيم.</p>
+
+<div class="note"><b>انتبه للسلايد 9:</b>
+<ul>
+<li>جملة تعريف المفتاح مكسّرة. المقصود: المفتاح واصف قيمته فريدة لكل كائن.</li>
+<li>«رقم الماركة» ترجمة غلط، والمقصود <b>رقم اللوحة</b>. الماركة هي <bdi dir="ltr">Make</bdi>، متل <bdi dir="ltr">Ford</bdi>.</li>
+<li>الألوان مكتوبة بين <bdi dir="ltr">( )</bdi>، والأصح <bdi dir="ltr">{ }</bdi> لأن اللون متعدد القيم.</li>
+<li>الخط محطوط تحت كل الواصفات، والمفروض يكون تحت المفاتيح بس.</li>
+</ul></div>
+
+<h2>الخلاصة</h2>
+<p>الكائن الرئيسي هو القالب، والمفتاح هو اللي بيميّز كل نسخة منه. ممكن يكون واصف واحد، أو أكتر من جزء سوا، وممكن يكون في أكتر من مفتاح. وقدام أي واصف اسأل: ممكن يتكرر عند تنين؟ إذا إيه، ما بيصلح مفتاح لحاله.</p>
+
+<h2>جرّب نفسك</h2>
+<p>جاوب أول، وبعدها اكبس الزر وقارن إجابتك.</p>
+<div class="qa"><label for="q3">عنا كائن «قاعة» بالجامعة، وواصفاته: رقم القاعة، اسم البناء، عدد المقاعد، ورقم جرد خاص بكل قاعة ما بيتكرر. والقاعة رقم 101 موجودة بأكتر من بناء. شو مفاتيح القاعة؟ ومين منهم مركّب؟</label><textarea id="q3" placeholder="اكتب إجابتك هون"></textarea><button type="button" aria-expanded="false">أظهر الإجابة</button><div class="answer" hidden><p>القاعة إلها مفتاحين:</p><ul>
+<li><b>رقم الجرد:</b> مفتاح لحاله، لأنه ما بيتكرر.</li>
+<li><b>(رقم القاعة، اسم البناء):</b> مفتاح مركّب. الرقم 101 بيتكرر بين الأبنية، بس ما بيتكرر جوّا نفس البناء.</li>
+<li><b>عدد المقاعد:</b> مو مفتاح، لأن قاعات كتير ممكن يكون إلها نفس العدد.</li>
 </ul></div></div>
 </section>
 </main></div>

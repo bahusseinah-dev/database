@@ -85,3 +85,8 @@ html{scroll-behavior:smooth}
 section+section{margin-top:72px;padding-top:48px;border-top:3px solid var(--line)}
 section{scroll-margin-top:12px}
 @media (min-width:801px){nav ol{position:sticky;top:16px}}
+.cars bdi{white-space:normal}
+.cars u{text-underline-offset:4px}
+.note ul{margin:4px 0 0;padding-inline-start:22px}
+@media (max-width:800px){.cars{font-size:14px;line-height:1.6}.cars th,.cars td{padding:8px 4px}}
+@media (max-width:800px){bdi{white-space:normal}}
